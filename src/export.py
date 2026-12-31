@@ -27,14 +27,31 @@ def parseCommandLine(line):
     semiSplit = line.split(";")
     commandName = semiSplit[4].strip("# ")
     idList = semiSplit[3].split(",")
-    idList = [int(val) for val in idList]
+    idList = [int(val) for val in idList if val]
     return commandName, idList
 
-test = "22;1;25;25, 26, 27;# Blk Mag"
+def loadCommands(path):
+    with open(path, "r") as actionsFile:
+        abilitySchools = {}
+        for line in actionsFile:
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                continue
+            strippedSplit = stripped.split(";")
+            if strippedSplit[1] != "1":
+                continue
+            schoolName, abilityIds = parseCommandLine(stripped)
+            for abilityId in abilityIds:
+                if abilityId not in abilitySchools:
+                    abilitySchools[abilityId] = schoolName
+    return abilitySchools
+
+        
+
 if __name__ == "__main__":
     df = load_actions_csv("data/vanilla/Battle/Actions.csv")
     actions = buildActions(df)
-    command = parseCommandLine(test)
+    command = loadCommands("data/vanilla/Characters/Commands.csv")
     saveSnapshot(actions,"data/snapshot.json")
     print(len(actions))
     print(actions[:3])
