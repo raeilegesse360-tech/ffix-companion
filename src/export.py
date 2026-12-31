@@ -2,10 +2,10 @@ import pandas as pd
 from src.loader import load_actions_csv
 import json
 
-def buildActions(df):
+def buildActions(df,abilitySchools):
     tempActions = []
     for _, rows in df.iterrows():
-        actionDict = {"id": rows["id"], "name": cleanValue(rows["comment"],""), "mp": toInt(cleanValue(rows["mp"],None)), "category": str(cleanValue(rows["category"],"")), "note": ""}
+        actionDict = {"id": rows["id"], "name": cleanValue(rows["comment"],""), "mp": toInt(cleanValue(rows["mp"],None)), "category": abilitySchools.get(rows["id"],""), "note": ""}
         tempActions.append(actionDict)
     return tempActions
 
@@ -50,9 +50,8 @@ def loadCommands(path):
 
 if __name__ == "__main__":
     df = load_actions_csv("data/vanilla/Battle/Actions.csv")
-    actions = buildActions(df)
-    command = loadCommands("data/vanilla/Characters/Commands.csv")
+    abilitySchools = loadCommands("data/vanilla/Characters/Commands.csv")
+    actions = buildActions(df,abilitySchools)
     saveSnapshot(actions,"data/snapshot.json")
     print(len(actions))
     print(actions[:3])
-    print(command)
