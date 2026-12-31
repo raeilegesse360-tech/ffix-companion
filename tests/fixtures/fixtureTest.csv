@@ -1,0 +1,10 @@
+#! IncludeCastingTitleType
+# This file contains character actions.
+# -----------------------------------------------
+# Comment;id;menuWindow;targets;defaultAlly;forDead;defaultOnDead;defaultCamera;animationId1;animationId2;scriptId;power;elements;rate;category;statusIndex;mp;type;commandTitle
+# String;Int32;UInt8;UInt8;Boolean;Boolean;Boolean;Boolean;Int16;UInt16;Int32;Int32;UInt8;Int32;UInt8;Int32;Int32;UInt8;UInt8
+# -----------------------------------------------
+Cure;1;Hp(1);ManyAny(3);1;1;0;0;9;8;10;11;64;0;71;0;6;1;255;# Cure
+Cura;2;Hp(1);ManyAny(3);1;1;0;0;162;141;10;30;64;0;71;0;14;1;255;# Cura
+Curaga;3;Hp(1);ManyAny(3);1;1;0;0;144;142;10;88;64;0;71;0;34;1;255;# Curaga
+Regen;4;Hp(1);SingleAny(0);1;0;0;0;32;10;110;0;0;120;71;1;10;0;255;# Regen

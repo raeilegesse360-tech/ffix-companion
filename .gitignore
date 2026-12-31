@@ -4,3 +4,11 @@ data/**
 __pycache__/
 .pytest_cache/
 .venv/
+
+# Local game data (never commit)
+data/vanilla/
+data/alternate_fantasy/
+data/trimmed/
+*.db
+*.sqlite
+*.sqlite3
