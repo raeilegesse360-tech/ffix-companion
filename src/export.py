@@ -1,5 +1,6 @@
 import pandas as pd
 from src.loader import load_actions_csv
+import json
 
 def buildActions(df):
     tempActions = []
@@ -17,9 +18,13 @@ def toInt(value):
     if value is not None:
         value = int(value)
     return value
-    
+
+def saveSnapshot(actions, path):
+    with open(path, "w") as actionsFile:
+        json.dump({"actions": actions}, actionsFile, allow_nan=False)
 
 if __name__ == "__main__":
     df = load_actions_csv("tests/fixtures/fixtureTest.csv")
     actions = buildActions(df)
+    saveSnapshot(actions,"data/snapshot.json")
     print(actions)
