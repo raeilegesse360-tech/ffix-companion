@@ -19,3 +19,11 @@ def setProgress():
     progress["area"] = data["area"]
     saveProgress(progress,"data/progress.json")
     return progress
+
+@app.post("/api/builds/active")
+def setActiveBuild():
+    progress = loadProgress("data/progress.json")
+    data = request.get_json()
+    progress["activeBuildId"] = data["buildId"]
+    saveProgress(progress,"data/progress.json")
+    return progress
