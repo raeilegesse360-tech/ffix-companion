@@ -1,6 +1,6 @@
-from flask import Flask
+from flask import Flask, request
 import json
-from src.progress import loadProgress
+from src.progress import loadProgress, saveProgress
 
 app = Flask(__name__)
 
@@ -10,3 +10,12 @@ def getSnapshot():
         snapshot = json.load(snapshotFile)
         snapshot["progress"] = loadProgress("data/progress.json")
         return snapshot
+
+@app.post("/api/progress")
+def setProgress():
+    progress = loadProgress("data/progress.json")
+    data = request.get_json()
+    progress["disc"] = data["disc"]
+    progress["area"] = data["area"]
+    saveProgress(progress,"data/progress.json")
+    return progress
